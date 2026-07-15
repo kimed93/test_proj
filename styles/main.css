@@ -1,0 +1,378 @@
+:root {
+  color-scheme: light;
+  --bg: #f6f7f9;
+  --panel: #ffffff;
+  --panel-soft: #eef3f0;
+  --ink: #1c2229;
+  --muted: #69727d;
+  --line: #dbe1e7;
+  --accent: #16715f;
+  --accent-strong: #0f5849;
+  --accent-soft: #dceee9;
+  --danger: #b33b4a;
+  --shadow: 0 24px 70px rgba(38, 49, 60, 0.13);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at top left, rgba(22, 113, 95, 0.14), transparent 34rem),
+    linear-gradient(135deg, #f8fafb 0%, var(--bg) 52%, #edf2ef 100%);
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.app-shell {
+  min-height: 100vh;
+  display: grid;
+  place-items: start center;
+  padding: 48px 20px;
+}
+
+.workspace {
+  width: min(960px, 100%);
+  display: grid;
+  gap: 18px;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.brand img {
+  flex: 0 0 auto;
+  filter: drop-shadow(0 12px 22px rgba(22, 113, 95, 0.2));
+}
+
+.eyebrow {
+  margin: 0 0 2px;
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 4.25rem);
+  line-height: 0.95;
+  letter-spacing: 0;
+}
+
+.date-card,
+.composer,
+.board,
+.summary-grid article {
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(219, 225, 231, 0.9);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(18px);
+}
+
+.date-card {
+  min-width: 132px;
+  padding: 14px 16px;
+  border-radius: 8px;
+  text-align: right;
+}
+
+.date-card span,
+.summary-grid span {
+  display: block;
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.date-card strong {
+  display: block;
+  margin-top: 2px;
+  font-size: 1.2rem;
+}
+
+.composer,
+.board {
+  border-radius: 8px;
+}
+
+.composer {
+  padding: 12px;
+}
+
+.task-form {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+}
+
+.task-form input {
+  width: 100%;
+  min-height: 52px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 0 16px;
+  color: var(--ink);
+  background: #fbfcfd;
+  outline: none;
+}
+
+.task-form input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px rgba(22, 113, 95, 0.14);
+}
+
+.task-form button,
+.filter-button,
+.ghost-button,
+.delete-button {
+  min-height: 42px;
+  border: 0;
+  border-radius: 6px;
+  font-weight: 800;
+}
+
+.task-form button {
+  min-width: 92px;
+  padding: 0 20px;
+  color: #ffffff;
+  background: var(--accent);
+}
+
+.task-form button:hover {
+  background: var(--accent-strong);
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.summary-grid article {
+  min-height: 94px;
+  display: grid;
+  align-content: center;
+  gap: 8px;
+  padding: 16px;
+  border-radius: 8px;
+}
+
+.summary-grid strong {
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.board {
+  min-height: 360px;
+  padding: 16px;
+}
+
+.board-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.filter-tabs {
+  display: inline-grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel-soft);
+}
+
+.filter-button {
+  min-width: 74px;
+  padding: 0 14px;
+  color: var(--muted);
+  background: transparent;
+}
+
+.filter-button.active {
+  color: var(--accent-strong);
+  background: var(--panel);
+  box-shadow: 0 6px 18px rgba(31, 45, 58, 0.1);
+}
+
+.ghost-button {
+  padding: 0 14px;
+  color: var(--accent-strong);
+  background: var(--accent-soft);
+}
+
+.ghost-button:hover {
+  background: #cfe7df;
+}
+
+.task-list {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.task-item {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 12px;
+  min-height: 64px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.task-item.done .task-title {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.check-button {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border: 2px solid #adc0ba;
+  border-radius: 50%;
+  color: transparent;
+  background: #ffffff;
+}
+
+.task-item.done .check-button {
+  border-color: var(--accent);
+  color: #ffffff;
+  background: var(--accent);
+}
+
+.task-title {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-weight: 750;
+}
+
+.task-meta {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 650;
+}
+
+.delete-button {
+  width: 42px;
+  color: var(--danger);
+  background: #f8e8eb;
+}
+
+.delete-button:hover {
+  background: #f2d8dd;
+}
+
+.empty-state {
+  display: grid;
+  place-items: center;
+  min-height: 244px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.empty-state p {
+  margin: 0;
+  color: var(--ink);
+  font-size: 1.2rem;
+  font-weight: 850;
+}
+
+.empty-state span {
+  margin-top: 6px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 700px) {
+  .app-shell {
+    padding: 28px 14px;
+  }
+
+  .topbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .date-card {
+    width: 100%;
+    text-align: left;
+  }
+
+  .task-form,
+  .summary-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .task-form button {
+    width: 100%;
+  }
+
+  .board-header {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .filter-tabs,
+  .ghost-button {
+    width: 100%;
+  }
+
+  .filter-button {
+    min-width: 0;
+  }
+
+  .task-item {
+    grid-template-columns: auto 1fr;
+  }
+
+  .delete-button {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+}
